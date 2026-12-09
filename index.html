@@ -1,99 +1,159 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Learning SaaS</title>
 
-<meta charset="UTF-8">
-
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>AI Learning SaaS</title>
-
-<link
-rel="stylesheet"
-href="style.css">
-
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="container">
+  <div class="container">
 
-<div class="header">
+    <div class="header">
+      <h1>AI Learning SaaS</h1>
+      <p>Admin Dashboard</p>
+    </div>
 
-<h1>AI Learning Admin</h1>
+    <div class="dashboard-grid">
 
-<p>Course Builder</p>
+      <div class="stats-card">
+        <h3>סטטיסטיקות</h3>
 
-</div>
+        <div class="stats">
 
-<div class="grid">
+          <div class="stat-box">
+            <span id="coursesCount">0</span>
+            <small>קורסים</small>
+          </div>
 
-<div>
+          <div class="stat-box">
+            <span id="filesCount">0</span>
+            <small>קבצים</small>
+          </div>
 
-<div class="card">
+        </div>
+      </div>
 
-<h2>יצירת קורס</h2>
+      <div class="create-course-card">
 
-<input
-id="courseName"
-placeholder="שם קורס">
+        <h2>יצירת קורס חדש</h2>
 
-<textarea
-id="courseDesc"
-placeholder="תיאור קורס">
-</textarea>
+        <input
+          type="text"
+          id="courseTitle"
+          placeholder="שם הקורס">
 
-<select id="category">
+        <textarea
+          id="courseDescription"
+          placeholder="תיאור הקורס"></textarea>
 
-<option>משכנתאות</option>
-<option>פיננסים</option>
-<option>עסקים</option>
-<option>ביטוח</option>
+        <select id="courseCategory">
+          <option value="משכנתאות">משכנתאות</option>
+          <option value="פיננסים">פיננסים</option>
+          <option value="שוק ההון">שוק ההון</option>
+          <option value="ביטוח">ביטוח</option>
+          <option value="עסקים">עסקים</option>
+        </select>
 
-</select>
+        <button onclick="createCourse()">
+          צור קורס
+        </button>
 
-<button onclick="createCourse()">
-צור קורס
-</button>
+      </div>
 
-</div>
+    </div>
 
-<div class="card">
+    <div class="courses-section">
 
-<h2>מאגר ידע</h2>
+      <div class="section-header">
 
-<input
-id="fileUpload"
-type="file"
-multiple>
+        <h2>קורסים</h2>
 
-<button onclick="processFiles()">
-העלה קבצים
-</button>
+        <button onclick="loadCourses()">
+          רענן
+        </button>
 
-</div>
+      </div>
 
-</div>
+      <div id="coursesList"></div>
 
-<div>
+    </div>
 
-<div class="card">
+    <!-- Course Details Modal -->
 
-<h2>קורסים</h2>
+    <div id="courseModal" class="modal">
 
-<div id="courses"></div>
+      <div class="modal-content">
 
-</div>
+        <div class="modal-header">
 
-</div>
+          <h2 id="modalCourseTitle">
+            קורס
+          </h2>
 
-</div>
+          <button
+            class="close-btn"
+            onclick="closeModal()">
+            ✕
+          </button>
 
-</div>
+        </div>
 
-<script src="app.js"></script>
+        <div class="upload-section">
+
+          <h3>העלאת קבצים</h3>
+
+          <input
+            type="file"
+            id="courseFiles"
+            multiple>
+
+          <button onclick="uploadFiles()">
+            העלה קבצים
+          </button>
+
+        </div>
+
+        <div class="generate-section">
+
+          <h3>יצירת תוכן AI</h3>
+
+          <button
+            class="generate-btn"
+            onclick="generateCourse()">
+
+            Generate Course
+
+          </button>
+
+        </div>
+
+        <div class="files-section">
+
+          <h3>קבצים שהועלו</h3>
+
+          <div id="filesList"></div>
+
+        </div>
+
+        <div class="modules-section">
+
+          <h3>מודולים שנוצרו</h3>
+
+          <div id="modulesList"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
 
 </body>
 </html>
