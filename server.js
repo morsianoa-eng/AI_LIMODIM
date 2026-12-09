@@ -4,14 +4,12 @@ const path = require("path");
 
 const app = express();
 
-app.use(express.static("public"));
-app.use(express.json());
+app.use(express.static(__dirname));
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "uploads/");
   },
-
   filename: function (req, file, cb) {
     cb(null, Date.now() + "-" + file.originalname);
   }
@@ -21,14 +19,9 @@ const upload = multer({ storage });
 
 app.post("/upload", upload.array("files"), (req, res) => {
 
-  const files = req.files.map(file => ({
-    name: file.originalname,
-    savedAs: file.filename
-  }));
-
   res.json({
     success: true,
-    files
+    files: req.files || []
   });
 
 });
@@ -36,7 +29,7 @@ app.post("/upload", upload.array("files"), (req, res) => {
 app.get("/", (req, res) => {
 
   res.sendFile(
-    path.join(__dirname, "public", "index.html")
+    path.join(__dirname, "index.html")
   );
 
 });
