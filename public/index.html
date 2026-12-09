@@ -66,22 +66,194 @@
 
     </div>
 
-    <div class="courses-section">
+<!-- Tabs -->
 
-      <div class="section-header">
+<div class="tabs">
 
-        <h2>קורסים</h2>
+<button class="tab-btn active"
+onclick="showTab('knowledge',this)">
+🗂 מאגר ידע
+</button>
 
-        <button onclick="loadCourses()">
-          רענן
-        </button>
+<button class="tab-btn"
+onclick="showTab('learn',this)">
+📚 לימוד
+</button>
 
-      </div>
+<button class="tab-btn"
+onclick="showTab('tests',this)">
+📝 מבחנים
+</button>
 
-      <div id="coursesList"></div>
+<button class="tab-btn"
+onclick="showTab('stats',this)">
+📊 ביצועים
+</button>
 
-    </div>
+<button class="tab-btn"
+onclick="showTab('ai',this)">
+🧠 AI Insights
+</button>
 
+</div>
+
+<!-- KNOWLEDGE -->
+
+<div id="knowledgeTab" class="tab-content">
+
+<div class="courses-section">
+
+<div class="section-header">
+
+<h2>קורסים</h2>
+
+<button onclick="loadCourses()">
+רענן
+</button>
+
+</div>
+
+<div id="coursesList"></div>
+
+</div>
+
+</div>
+
+<!-- LEARN -->
+
+<div
+id="learnTab"
+class="tab-content hidden">
+
+<div class="card-page">
+
+<h2>📚 לימוד</h2>
+
+<p>
+כאן יוצגו מודולים ושיעורים שנוצרו מהקורס.
+</p>
+
+<div id="learnModules">
+
+<div class="module-card">
+
+<h4>מודול 1</h4>
+
+<p>מבוא לקורס</p>
+
+</div>
+
+<div class="module-card">
+
+<h4>מודול 2</h4>
+
+<p>מושגי יסוד</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TESTS -->
+
+<div
+id="testsTab"
+class="tab-content hidden">
+
+<div class="card-page">
+
+<h2>📝 מבחנים</h2>
+
+<div class="test-card">
+
+<h3>מבחן לדוגמה</h3>
+
+<p>
+
+20 שאלות
+
+</p>
+
+<button>
+
+התחל מבחן
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div
+id="statsTab"
+class="tab-content hidden">
+
+<div class="card-page">
+
+<h2>📊 ביצועים</h2>
+
+<div class="stats-row">
+
+<div class="big-stat">
+
+<span>67%</span>
+
+<p>התקדמות</p>
+
+</div>
+
+<div class="big-stat">
+
+<span>84</span>
+
+<p>ציון ממוצע</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI -->
+
+<div
+id="aiTab"
+class="tab-content hidden">
+
+<div class="card-page">
+
+<h2>🧠 AI Insights</h2>
+
+<div class="ai-box">
+
+<h3>חוזקות</h3>
+
+<ul>
+<li>ריביות</li>
+<li>אישור עקרוני</li>
+</ul>
+
+<h3>דורש שיפור</h3>
+
+<ul>
+<li>תמהילים</li>
+<li>מחזור משכנתאות</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
     <!-- Course Details Modal -->
 
     <div id="courseModal" class="modal">
