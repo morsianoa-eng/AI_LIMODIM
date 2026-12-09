@@ -1,125 +1,31 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learning AI Admin</title>
 
-<style>
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
+<title>AI Learning SaaS</title>
 
-body{
-background:#f5f6fa;
-padding:30px;
-}
-
-.container{
-max-width:1200px;
-margin:auto;
-}
-
-.header{
-margin-bottom:30px;
-}
-
-.header h1{
-font-size:32px;
-color:#222;
-}
-
-.grid{
-display:grid;
-grid-template-columns:350px 1fr;
-gap:20px;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:12px;
-box-shadow:0 2px 10px rgba(0,0,0,.08);
-}
-
-.card h2{
-margin-bottom:15px;
-font-size:20px;
-}
-
-input,
-textarea,
-select{
-width:100%;
-padding:12px;
-border:1px solid #ddd;
-border-radius:8px;
-margin-bottom:12px;
-}
-
-button{
-background:#2563eb;
-color:white;
-border:none;
-padding:12px 18px;
-border-radius:8px;
-cursor:pointer;
-font-size:14px;
-}
-
-button:hover{
-background:#1d4ed8;
-}
-
-.course{
-border:1px solid #e5e7eb;
-padding:15px;
-border-radius:8px;
-margin-bottom:10px;
-}
-
-.course-title{
-font-weight:bold;
-margin-bottom:5px;
-}
-
-.badge{
-display:inline-block;
-padding:4px 10px;
-background:#eef2ff;
-color:#4338ca;
-border-radius:20px;
-font-size:12px;
-margin-top:8px;
-}
-
-.upload-box{
-border:2px dashed #cbd5e1;
-padding:25px;
-text-align:center;
-border-radius:10px;
-}
-
-#status{
-margin-top:10px;
-color:green;
-font-weight:bold;
-}
-
-</style>
+<link
+rel="stylesheet"
+href="style.css">
 
 </head>
+
 <body>
 
 <div class="container">
 
 <div class="header">
-<h1>Learning AI SaaS</h1>
-<p>Admin Panel</p>
+
+<h1>AI Learning Admin</h1>
+
+<p>Course Builder</p>
+
 </div>
 
 <div class="grid">
@@ -136,20 +42,21 @@ placeholder="שם קורס">
 
 <textarea
 id="courseDesc"
-placeholder="תיאור קורס"></textarea>
+placeholder="תיאור קורס">
+</textarea>
 
 <select id="category">
+
 <option>משכנתאות</option>
 <option>פיננסים</option>
 <option>עסקים</option>
 <option>ביטוח</option>
+
 </select>
 
 <button onclick="createCourse()">
 צור קורס
 </button>
-
-<div id="status"></div>
 
 </div>
 
@@ -157,20 +64,14 @@ placeholder="תיאור קורס"></textarea>
 
 <h2>מאגר ידע</h2>
 
-<div class="upload-box">
-
 <input
+id="fileUpload"
 type="file"
-multiple
-id="fileUpload">
-
-<br><br>
+multiple>
 
 <button onclick="processFiles()">
-עבד תוכן
+העלה קבצים
 </button>
-
-</div>
 
 </div>
 
@@ -192,92 +93,7 @@ id="fileUpload">
 
 </div>
 
-<script>
-
-let courses = [];
-
-function createCourse(){
-
-const name =
-document.getElementById("courseName").value;
-
-const desc =
-document.getElementById("courseDesc").value;
-
-const category =
-document.getElementById("category").value;
-
-if(!name){
-alert("הכנס שם קורס");
-return;
-}
-
-const course = {
-name,
-desc,
-category
-};
-
-courses.push(course);
-
-renderCourses();
-
-document.getElementById("courseName").value = "";
-document.getElementById("courseDesc").value = "";
-
-document.getElementById("status").innerHTML =
-"✅ הקורס נוצר בהצלחה";
-
-}
-
-function renderCourses(){
-
-const container =
-document.getElementById("courses");
-
-container.innerHTML = "";
-
-courses.forEach(course => {
-
-container.innerHTML += `
-<div class="course">
-
-<div class="course-title">
-${course.name}
-</div>
-
-<div>
-${course.desc}
-</div>
-
-<div class="badge">
-${course.category}
-</div>
-
-</div>
-`;
-
-});
-
-}
-
-function processFiles(){
-
-const files =
-document.getElementById("fileUpload").files;
-
-if(files.length === 0){
-alert("לא נבחרו קבצים");
-return;
-}
-
-alert(
-`${files.length} קבצים הועלו בהצלחה`
-);
-
-}
-
-</script>
+<script src="app.js"></script>
 
 </body>
 </html>
