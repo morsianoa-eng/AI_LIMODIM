@@ -473,3 +473,29 @@ document.addEventListener(
 
   }
 );
+
+function showTab(tabName, button){
+
+document
+.querySelectorAll(".tab-content")
+.forEach(tab => {
+
+tab.classList.add("hidden");
+
+});
+
+document
+.querySelectorAll(".tab-btn")
+.forEach(btn => {
+
+btn.classList.remove("active");
+
+});
+
+document
+.getElementById(tabName + "Tab")
+.classList.remove("hidden");
+
+button.classList.add("active");
+
+}
